@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IT System Academy</title><style>body{font-family:system-ui,sans-serif;background:#eef3f8;color:#17243b;margin:0}main{max-width:760px;margin:auto;padding:18px}h1{font-size:1.6rem}h2{font-size:1.2rem}button,select{font:inherit;cursor:pointer}button{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:13px;color:inherit;text-align:left}button:disabled{opacity:.65}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.panel{background:white;border-radius:16px;padding:16px;margin:12px 0}.muted{color:#52647a;font-size:.9rem}.primary{background:#174ea6;color:white}.answer{display:block;width:100%;margin:8px 0}.good{background:#dcfce7}.bad{background:#fee2e2}select{width:100%;padding:10px;margin:8px 0}pre{white-space:pre-wrap;background:#e2e8f0;padding:12px;border-radius:8px}.bar{height:8px;background:#dbe3ed;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#2563eb}</style></head><body><main><h1>IT System Academy</h1><p class="muted">システム総合学習アプリ</p><div id="app"></div></main><script>
+const phases=['要件定義','基本設計','詳細設計','環境構築','プログラミング','単体テスト','結合テスト','総合テスト','リリース','運用・保守'];
+const goals=['業務とシステムの要件を整理する','画面や機能の外部仕様を決める','内部処理を具体化する','実行環境を整える','設計に従い実装する','個々の処理を検証する','機能間の連携を検証する','システム全体を検証する','本番へ安全に反映する','稼働監視と障害対応'];
+const data=[
+[0,'開発','機能要件','システムが何をできるべきかを定義する。','機能要件に当たるものは？',['注文を登録できる','応答時間は2秒以内','稼働率99.9%','毎日バックアップする'],0,'機能要件は提供する機能を表します。'],
+[1,'開発','画面設計','画面項目、入力制約、画面遷移などを設計する。','画面設計書に記載する内容は？',['CPU温度','入力項目と画面遷移','障害報告の件数','担当者の給与'],1,'画面の項目や遷移を定義します。'],
+[2,'DB・SQL','シノニム','SQL Serverで別のオブジェクトを参照するための別名。','シノニムの役割は？',['表の行を複製する','オブジェクトの別名を作る','通信を暗号化する','索引を必ず作る'],1,'シノニムは参照先オブジェクトの別名です。'],
+[3,'環境構築','JAVA_HOME','Javaのインストール先を示すためによく使う環境変数。','JAVA_HOMEに通常設定するものは？',['DBのテーブル名','Javaのインストール先','ブラウザの履歴','IPアドレス'],1,'Javaを利用するツールが参照することがあります。'],
+[3,'ネットワーク','ポート','通信先のサービスを識別する番号。','Tomcatの起動時にポート使用中と出た。最初に確認するのは？',['同じポートを使うプロセス','画面の色','SQLの件数','Gitの履歴'],0,'ポートを使用しているプロセスを確認します。'],
+[4,'プログラミング','条件分岐','条件に応じて処理を切り替える。','Javaで条件によって処理を分ける構文は？',['if','import','package','returnだけ'],0,'if文は条件に応じて処理を分岐します。'],
+[4,'DB・SQL','SELECT','テーブルなどからデータを取得するSQL文。','データを取得するSQLは？',['INSERT','DELETE','SELECT','UPDATE'],2,'SELECTはデータの取得に使います。'],
+[4,'バッチ','バッチファイル','Windowsのコマンドをまとめて実行するファイル。','Windowsのバッチファイルの拡張子は？',['.java','.bat','.sql','.html'],1,'Windowsのバッチファイルには通常.batを使います。'],
+[5,'テスト','境界値','入力範囲の境目とその前後を確認する。','1〜10個を許可する入力の境界値として適切なのは？',['1と10だけ','0、1、2、9、10、11','3、4、5だけ','100だけ'],1,'下限と上限の前後を確認します。'],
+[6,'テスト','結合テスト','複数の機能やシステム間の連携を確認する。','結合テストで確認する例は？',['ボタンの色だけ','画面登録からDB保存まで','変数名だけ','PCの電源だけ'],1,'画面とDBなどの連携を確認します。'],
+[7,'テスト','性能テスト','応答時間や処理量が要件を満たすか確認する。','同時アクセス時の応答時間を確認するのは？',['性能テスト','単体テストだけ','画面設計','要件定義'],0,'負荷がかかったときの性能を検証します。'],
+[8,'開発','切り戻し','問題発生時に以前の状態に戻すこと。','リリース前に準備するべきものは？',['切り戻し手順','全ログの削除','全権限の開放','バックアップの破棄'],0,'問題発生時に復旧できる手順を用意します。'],
+[9,'障害調査','ログ','処理状況やエラーを記録した情報。','画面が動かないときの初期調査として適切なのは？',['発生時刻とエラーログを確認','本番DBを削除','全設定を変更','原因を決めつける'],0,'発生時刻とログを突き合わせ、原因を切り分けます。'],
+[3,'ネットワーク','DNS','ドメイン名からIPアドレスなどの情報を調べる仕組み。','DNSの役割は？',['ドメイン名からIPアドレスを調べる','SQLを実行する','メモリを増やす','ファイルを圧縮する'],0,'DNSは名前解決を行います。'],
+[3,'OS・コマンド','ipconfig','WindowsのIP設定を表示するコマンド。','WindowsでIP設定を確認するコマンドは？',['dir','ipconfig','cd','echo'],1,'ipconfigでIP設定を確認できます。'],
+[9,'OS・コマンド','netstat','接続や待ち受けポートなどを確認するコマンド。','Windowsで待ち受けポートとPIDを調べる例は？',['netstat -ano','mkdir','copy','cls'],0,'netstat -anoで接続・待ち受けとPIDを表示します。'],
+[8,'Git','commit','変更内容をローカルリポジトリに記録する。','git commitの役割は？',['変更をローカルに記録','必ず本番に公開','PCを再起動','DBを作成'],0,'リモートへの反映には通常pushが別途必要です。'],
+[1,'セキュリティ','認可','利用者が何を操作できるかを制御すること。','管理者だけが編集できる制御は？',['認証','認可','圧縮','名前解決'],1,'認可は操作権限を判断します。']];
+const modes=['用語学習','4択クイズ','コマンド学習','障害調査','苦手問題','学習記録','開発フロー別問題集'];
+let store={attempts:0,correct:0,wrong:[],seen:[]};try{Object.assign(store,JSON.parse(localStorage.getItem('isa-v1')||'{}'))}catch(e){}const save=()=>{try{localStorage.setItem('isa-v1',JSON.stringify(store))}catch(e){}};
+const app=document.getElementById('app');let queue=[],pos=0,answered=false,mode=0;
+function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function btn(t,fn,cls){let b=el('button',t,cls);b.onclick=fn;return b}
+function panel(){let p=el('section',undefined,'panel');app.append(p);return p}
+function home(){app.replaceChildren();let p=panel();p.append(el('h2','学習ホーム'),el('p','解答 '+store.attempts+' 問　正答率 '+(store.attempts?Math.round(store.correct/store.attempts*100):0)+'%'),el('p','学習済み '+store.seen.length+' / '+data.length+' 用語'));let g=el('div',undefined,'grid');app.append(g);modes.forEach((m,i)=>g.append(btn(m,()=>open(i))))}
+function back(){app.append(btn('← ホーム',home))}
+function open(i){mode=i;app.replaceChildren();if(i===5){let p=panel();p.append(el('h2','学習記録'),el('p','解答 '+store.attempts+' 問 / 正解 '+store.correct+' 問'));phases.forEach((n,j)=>{let ids=data.map((d,k)=>d[0]===j?k:-1).filter(k=>k>=0),v=ids.filter(k=>store.seen.includes(k)).length;p.append(el('p',n+'　'+v+'/'+ids.length));let b=el('div',undefined,'bar'),s=el('i');s.style.width=(ids.length?v/ids.length*100:0)+'%';b.append(s);p.append(b)});back();return}
+if(i===6){let p=panel();p.append(el('h2',modes[i]));phases.forEach((n,j)=>p.append(btn((j+1)+'. '+n+' — '+goals[j],()=>start(data.map((d,k)=>d[0]===j?k:-1).filter(k=>k>=0)),'answer')));back();return}
+if(i===4){start([...store.wrong]);return}if(i===3){start([4,15,12]);return}if(i===2){start([7,14,15,16]);return}
+let p=panel();p.append(el('h2',modes[i]));let s=el('select');['全ジャンル',...new Set(data.map(d=>d[1]))].forEach(n=>s.append(el('option',n)));p.append(s,btn('学習開始',()=>start(data.map((d,k)=>s.selectedIndex===0||d[1]===s.value?k:-1).filter(k=>k>=0)),'primary'));back()}
+function start(ids){queue=ids;pos=0;answered=false;show()}
+function show(){app.replaceChildren();let p=panel();if(!queue.length||pos>=queue.length){p.append(el('h2',queue.length?'学習完了':'復習する問題はありません'),btn('ホームへ',home,'primary'));return}
+let id=queue[pos],d=data[id];p.append(el('p',phases[d[0]]+' / '+d[1]+'　'+(pos+1)+'/'+queue.length,'muted'));
+if(mode===0||mode===2){p.append(el('h2',d[2]),el('p',d[3]));if(mode===2){let examples={7:'@echo off\necho Hello',14:'ipconfig',15:'netstat -ano',16:'git commit -m "変更内容"'};p.append(el('pre',examples[id]||''))}if(!store.seen.includes(id))store.seen.push(id);save();p.append(btn('次へ',()=>{pos++;show()},'primary'));back();return}
+p.append(el('h2',d[4]));let buttons=[];d[5].forEach((a,i)=>{let b=btn(a,()=>{if(answered)return;answered=true;let ok=i===d[6];store.attempts++;if(ok){store.correct++;store.wrong=store.wrong.filter(k=>k!==id)}else if(!store.wrong.includes(id))store.wrong.push(id);if(!store.seen.includes(id))store.seen.push(id);save();buttons.forEach((x,j)=>{x.disabled=true;if(j===d[6])x.classList.add('good');else if(j===i)x.classList.add('bad')});p.append(el('h2',ok?'正解！':'不正解'),el('p',d[7]),btn('次へ',()=>{pos++;answered=false;show()},'primary'))},'answer');buttons.push(b);p.append(b)});back()}
+home();</script></body></html>
